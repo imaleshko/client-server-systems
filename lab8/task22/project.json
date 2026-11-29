@@ -1,0 +1,32 @@
+{
+  "project": {
+    "name": "Residential Complex",
+    "location": {
+      "address": "456 Oak Street",
+      "city": "London",
+      "zipcode": "90001"
+    },
+    "contractors": [
+      {
+        "name": "ABC Construction",
+        "phone": "+3 123-456-7890",
+        "email": "abc@example.com"
+      },
+      {
+        "name": "CDS",
+        "phone": "+3 987-654-3210",
+        "email": "cds@example.com"
+      }
+    ],
+    "architect": {
+      "name": "David Heksler",
+      "phone": "+3 555-555-5555",
+      "email": "dprex@example.com"
+    },
+    "budget": 1000000,
+    "start_date": "2022-01-01",
+    "end_date": "2023-01-01",
+    "progress": 70,
+    "documents": null
+  }
+}

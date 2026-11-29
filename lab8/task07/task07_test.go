@@ -7,7 +7,7 @@ import (
 )
 
 func TestReverseWordsInFile(t *testing.T) {
-	t.Run("перевертає обернені слова", func(t *testing.T) {
+	t.Run("записує обернені слова", func(t *testing.T) {
 		dir := t.TempDir()
 		input := filepath.Join(dir, "file.txt")
 		result := filepath.Join(dir, "result.txt")
