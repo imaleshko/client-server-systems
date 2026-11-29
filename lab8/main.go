@@ -1,7 +1,8 @@
 package main
 
-import "lab8/task06"
+import "lab8/task07"
 
 func main() {
-	task06.Task06()
+	// task06.Task06()
+	task07.Task07()
 }

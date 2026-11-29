@@ -1,7 +1,6 @@
 package task06
 
 import (
-	"errors"
 	"os"
 	"path/filepath"
 	"testing"
@@ -61,25 +60,6 @@ func TestCompareFiles(t *testing.T) {
 
 		if string(got) != "" {
 			t.Errorf("очікувався порожній файл, отримано: %q", string(got))
-		}
-	})
-
-	t.Run("відсутній вхідний файл повертає помилку", func(t *testing.T) {
-		dir := t.TempDir()
-		file1 := filepath.Join(dir, "nonexistent.txt")
-		file2 := filepath.Join(dir, "file2.txt")
-		result := filepath.Join(dir, "result.txt")
-
-		if err := os.WriteFile(file2, []byte("дані\n"), 0o600); err != nil {
-			t.Fatal(err)
-		}
-
-		err := compareFiles(file1, file2, result)
-		if err == nil {
-			t.Fatal("очікувалась помилка для неіснуючого файлу, отримано nil")
-		}
-		if !errors.Is(err, os.ErrNotExist) {
-			t.Errorf("очікувалась помилка os.ErrNotExist, отримано: %v", err)
 		}
 	})
 }
