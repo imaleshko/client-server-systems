@@ -37,6 +37,19 @@ func makeSliceAndSetFromFile(fileName string) (slice []string, set setMap, err e
 	return slice, set, nil
 }
 
+func write(writer *bufio.Writer, slice []string, set setMap, result string) error {
+	for _, line := range slice {
+		if _, exist := set[line]; !exist {
+			_, errWrite := writer.WriteString(line + "\n")
+			if errWrite != nil {
+				return fmt.Errorf("помилка при записі рядка %s у файл %s: %w", line, result, errWrite)
+			}
+			fmt.Println(line)
+		}
+	}
+	return nil
+}
+
 func compareFiles(file1, file2, result string) (err error) {
 	slice1, set1, err1 := makeSliceAndSetFromFile(file1)
 	if err1 != nil {
@@ -62,25 +75,11 @@ func compareFiles(file1, file2, result string) (err error) {
 	}()
 
 	writer := bufio.NewWriter(resultFile)
-	for _, line := range slice1 {
-		if _, exist := set2[line]; !exist {
-			_, errWrite := writer.WriteString(line + "\n")
-			if errWrite != nil {
-				err = fmt.Errorf("помилка при записі рядка %s у файл %s: %w", line, result, errWrite)
-				return err
-			}
-			fmt.Println(line)
-		}
+	if err = write(writer, slice1, set2, result); err != nil {
+		return err
 	}
-	for _, line := range slice2 {
-		if _, exist := set1[line]; !exist {
-			_, errWrite := writer.WriteString(line + "\n")
-			if errWrite != nil {
-				err = fmt.Errorf("помилка при записі рядка %s у файл %s: %w", line, result, errWrite)
-				return err
-			}
-			fmt.Println(line)
-		}
+	if err = write(writer, slice2, set1, result); err != nil {
+		return err
 	}
 	errFlush := writer.Flush()
 	if errFlush != nil {
