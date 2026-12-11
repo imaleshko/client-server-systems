@@ -17,6 +17,36 @@ type Result struct {
 	err  error
 }
 
+func task09() {
+	dirPath := "task09_files"
+
+	_, err := os.Stat(dirPath)
+	if errors.Is(err, fs.ErrNotExist) {
+		errGenerate := generateFiles(dirPath)
+		if errGenerate != nil {
+			fmt.Println("Помилка: ", errGenerate)
+			return
+		}
+	} else if err != nil {
+		fmt.Println("Помилка: ", err)
+		return
+	}
+
+	sum, err := calculateSum(dirPath)
+	if err != nil {
+		fmt.Println("Помилка: ", err)
+		return
+	}
+
+	filePath := filepath.Join(dirPath, "out.dat")
+	data := fmt.Sprintf("%g\n", sum)
+	err = os.WriteFile(filePath, []byte(data), 0600)
+	if err != nil {
+		fmt.Println("Помилка: ", err)
+		return
+	}
+}
+
 func generateFiles(dirPath string) error {
 	err := os.Mkdir(dirPath, 0700)
 	if err != nil {
@@ -40,6 +70,42 @@ func generateFiles(dirPath string) error {
 	}
 
 	return nil
+}
+
+func calculateSum(dirPath string) (float64, error) {
+	ch := make(chan Result, 20)
+
+	for i := 1; i <= 20; i++ {
+		go func() {
+			filename := fmt.Sprintf("file_%d.txt", i)
+			path := filepath.Join(dirPath, filename)
+
+			content, errRead := os.ReadFile(path)
+			if errRead != nil {
+				ch <- Result{0, errors.New("не вдалося прочитати файл")}
+				return
+			}
+
+			sum, errCalculate := calculateFile(string(content))
+			if errCalculate != nil {
+				ch <- Result{0, fmt.Errorf("файл %s: %w", filename, errCalculate)}
+				return
+			}
+
+			ch <- Result{sum, nil}
+		}()
+	}
+
+	sum := 0.0
+	for i := 1; i <= 20; i++ {
+		result := <-ch
+		if result.err != nil {
+			return 0, result.err
+		}
+		sum += result.data
+	}
+
+	return sum, nil
 }
 
 func calculateFile(fileContent string) (float64, error) {
@@ -81,70 +147,4 @@ func calculateFile(fileContent string) (float64, error) {
 	}
 
 	return result, nil
-}
-
-func calculateSum(dirPath string) (float64, error) {
-	ch := make(chan Result, 20)
-
-	for i := 1; i <= 20; i++ {
-		go func() {
-			filename := fmt.Sprintf("file_%d.txt", i)
-			path := filepath.Join(dirPath, filename)
-
-			content, errRead := os.ReadFile(path)
-			if errRead != nil {
-				ch <- Result{0, errors.New("не вдалося прочитати файл")}
-				return
-			}
-
-			sum, errCalculate := calculateFile(string(content))
-			if errCalculate != nil {
-				ch <- Result{0, fmt.Errorf("файл %s: %w", filename, errCalculate)}
-				return
-			}
-
-			ch <- Result{sum, nil}
-		}()
-	}
-
-	sum := 0.0
-	for i := 1; i <= 20; i++ {
-		result := <-ch
-		if result.err != nil {
-			return 0, result.err
-		}
-		sum += result.data
-	}
-
-	return sum, nil
-}
-
-func task09() {
-	dirPath := "task09_files"
-
-	_, err := os.Stat(dirPath)
-	if errors.Is(err, fs.ErrNotExist) {
-		errGenerate := generateFiles(dirPath)
-		if errGenerate != nil {
-			fmt.Println("Помилка: ", errGenerate)
-			return
-		}
-	} else if err != nil {
-		fmt.Println("Помилка: ", err)
-		return
-	}
-
-	sum, err := calculateSum(dirPath)
-	if err != nil {
-		fmt.Println("Помилка: ", err)
-		return
-	}
-
-	filePath := filepath.Join(dirPath, "out.dat")
-	data := fmt.Sprintf("%g\n", sum)
-	err = os.WriteFile(filePath, []byte(data), 0600)
-	if err != nil {
-		fmt.Println("Помилка: ", err)
-		return
-	}
 }

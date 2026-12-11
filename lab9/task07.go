@@ -9,36 +9,20 @@ import (
 	"strings"
 )
 
-func sumOfMean(slices [][]float64) (float64, error) {
-	if len(slices) == 0 {
-		return 0, errors.New("не передано жодного зрізу")
+func task07() {
+	scanner := bufio.NewScanner(os.Stdin)
+
+	s1 := readSlice(scanner, "Введіть перший масив:")
+	s2 := readSlice(scanner, "Введіть другий масив:")
+	s3 := readSlice(scanner, "Введіть третій масив:")
+
+	meanSum, err := sumOfMean(s1, s2, s3)
+	if err != nil {
+		fmt.Printf("Помилка: %s\n", err)
+		return
 	}
 
-	ch := make(chan float64, len(slices))
-	for _, slice := range slices {
-		go func(slice []float64) {
-			var sum float64
-
-			if len(slice) == 0 {
-				ch <- 0
-				return
-			}
-
-			for _, d := range slice {
-				sum += d
-			}
-
-			ch <- sum / float64(len(slice))
-		}(slice)
-	}
-
-	meanSum := 0.0
-	for range slices {
-		v := <-ch
-		meanSum += v
-	}
-
-	return meanSum, nil
+	fmt.Printf("Сума середніх арифметичних: %.2f\n", meanSum)
 }
 
 func readSlice(scanner *bufio.Scanner, prompt string) (s []float64) {
@@ -55,18 +39,34 @@ func readSlice(scanner *bufio.Scanner, prompt string) (s []float64) {
 	return s
 }
 
-func task07() {
-	scanner := bufio.NewScanner(os.Stdin)
-
-	s1 := readSlice(scanner, "Введіть перший масив:")
-	s2 := readSlice(scanner, "Введіть другий масив:")
-	s3 := readSlice(scanner, "Введіть третій масив:")
-
-	meanSum, err := sumOfMean([][]float64{s1, s2, s3})
-	if err != nil {
-		fmt.Printf("Помилка: %s\n", err)
-		return
+func sumOfMean(slices ...[]float64) (float64, error) {
+	if len(slices) == 0 {
+		return 0, errors.New("не передано жодного зрізу")
 	}
 
-	fmt.Printf("Сума середніх арифметичних: %.2f\n", meanSum)
+	ch := make(chan float64, len(slices))
+	for _, slice := range slices {
+		go func() {
+			var sum float64
+
+			if len(slice) == 0 {
+				ch <- 0
+				return
+			}
+
+			for _, d := range slice {
+				sum += d
+			}
+
+			ch <- sum / float64(len(slice))
+		}()
+	}
+
+	meanSum := 0.0
+	for range slices {
+		v := <-ch
+		meanSum += v
+	}
+
+	return meanSum, nil
 }
