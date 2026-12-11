@@ -18,7 +18,7 @@ func task07() {
 
 	meanSum, err := sumOfMean(s1, s2, s3)
 	if err != nil {
-		fmt.Printf("Помилка: %s\n", err)
+		fmt.Println("Помилка:", err)
 		return
 	}
 

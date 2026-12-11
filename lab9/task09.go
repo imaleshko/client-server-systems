@@ -24,17 +24,17 @@ func task09() {
 	if errors.Is(err, fs.ErrNotExist) {
 		errGenerate := generateFiles(dirPath)
 		if errGenerate != nil {
-			fmt.Println("Помилка: ", errGenerate)
+			fmt.Println("Помилка:", errGenerate)
 			return
 		}
 	} else if err != nil {
-		fmt.Println("Помилка: ", err)
+		fmt.Println("Помилка:", err)
 		return
 	}
 
 	sum, err := calculateSum(dirPath)
 	if err != nil {
-		fmt.Println("Помилка: ", err)
+		fmt.Println("Помилка:", err)
 		return
 	}
 
@@ -42,7 +42,7 @@ func task09() {
 	data := fmt.Sprintf("%g\n", sum)
 	err = os.WriteFile(filePath, []byte(data), 0600)
 	if err != nil {
-		fmt.Println("Помилка: ", err)
+		fmt.Println("Помилка:", err)
 		return
 	}
 }
