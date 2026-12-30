@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"lab7/errors"
+	"lab07/errors"
 )
 
 func task52() {

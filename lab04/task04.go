@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-func task4() {
+func task04() {
 	scanner := bufio.NewScanner(os.Stdin)
 
 	fmt.Println("Введіть довільну кількість чисел: ")

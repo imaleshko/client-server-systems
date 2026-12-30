@@ -6,7 +6,7 @@ import (
 	"os"
 )
 
-func task9() {
+func task09() {
 	scanner := bufio.NewScanner(os.Stdin)
 	var str1, str2 string
 

@@ -6,7 +6,7 @@ import (
 	"os"
 )
 
-func task7() {
+func task07() {
 	scanner := bufio.NewScanner(os.Stdin)
 	fmt.Print("Введіть перший рядок: ")
 	scanner.Scan()

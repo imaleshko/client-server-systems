@@ -7,7 +7,7 @@ import (
 	"strconv"
 )
 
-func task9() {
+func task09() {
 	scanner := bufio.NewScanner(os.Stdin)
 
 	x := readCoordinate09(scanner, "Введіть x: ")

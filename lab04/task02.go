@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-func task2() {
+func task02() {
 	scanner := bufio.NewScanner(os.Stdin)
 
 	fmt.Println("Введіть зріз цілих чисел: ")
